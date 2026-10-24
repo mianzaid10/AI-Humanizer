@@ -11,19 +11,37 @@ type ConfettiPiece = {
   color: string;
 };
 
-const confettiPalette = ["#d95f59", "#f5b69b", "#4b2939", "#f1d4a6", "#c76d79", "#efede7"];
+const confettiPalette = ["#d95f59", "#f5b69b", "#4b2939", "#f1d4a6", "#c76d79", "#f6efe4"];
 
 function CakeIllustration() {
   return (
     <div className="cake-scene" aria-label="Animated birthday cake illustration">
       <svg viewBox="0 0 420 360" className="cake-svg" role="img" aria-hidden="true">
         <g className="cake-tilt">
-          <path d="M90 222C90 196 110 176 136 176H286C312 176 332 196 332 222V230C332 257 309 280 282 280H140C113 280 90 257 90 230V222Z" fill="#f8ead6" stroke="#4b2939" strokeWidth="4" strokeLinejoin="round" />
-          <path d="M128 178H294L310 120C315 100 300 82 279 82H143C122 82 107 100 112 120L128 178Z" fill="#d95f59" stroke="#4b2939" strokeWidth="4" strokeLinejoin="round" />
+          <path
+            d="M90 222C90 196 110 176 136 176H286C312 176 332 196 332 222V230C332 257 309 280 282 280H140C113 280 90 257 90 230V222Z"
+            fill="#f8ead6"
+            stroke="#4b2939"
+            strokeWidth="4"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M128 178H294L310 120C315 100 300 82 279 82H143C122 82 107 100 112 120L128 178Z"
+            fill="#d95f59"
+            stroke="#4b2939"
+            strokeWidth="4"
+            strokeLinejoin="round"
+          />
 
           <path d="M118 132H304" stroke="#4b2939" strokeWidth="4" strokeLinecap="round" />
           <path d="M135 116H287" stroke="#4b2939" strokeWidth="4" strokeLinecap="round" />
-          <path d="M176 91C176 76 189 64 205 64H217C233 64 246 76 246 91V102H176V91Z" fill="#f4d28a" stroke="#4b2939" strokeWidth="4" strokeLinejoin="round" />
+          <path
+            d="M176 91C176 76 189 64 205 64H217C233 64 246 76 246 91V102H176V91Z"
+            fill="#f4d28a"
+            stroke="#4b2939"
+            strokeWidth="4"
+            strokeLinejoin="round"
+          />
 
           <g>
             <path d="M170 180V125M210 180V115M250 180V125M190 90L190 66M230 90L230 62M215 60L215 82" stroke="#4b2939" strokeWidth="4" strokeLinecap="round" />
@@ -74,6 +92,26 @@ function CakeIllustration() {
   );
 }
 
+function CatFallback() {
+  return (
+    <div className="fallback-portrait" role="img" aria-label="Goofy cat in a party hat">
+      <div className="cat-shape">
+        <div className="cat-ear left" />
+        <div className="cat-ear right" />
+        <div className="party-hat">
+          <div className="hat-band" />
+        </div>
+        <div className="cat-face">
+          <span className="eye left" />
+          <span className="eye right" />
+          <span className="nose" />
+          <span className="smile" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function App() {
   const [isOpen, setIsOpen] = useState(false);
   const [imageError, setImageError] = useState(false);
@@ -93,8 +131,8 @@ export default function App() {
     const pieces = Array.from({ length: 28 }, (_, index) => ({
       id: index,
       left: 10 + Math.random() * 80,
-      delay: index * 0.02,
-      duration: 1.3 + Math.random() * 1.4,
+      delay: index * 0.03,
+      duration: 1.5 + Math.random() * 1.4,
       rotation: Math.random() * 220 - 110,
       drift: Math.random() * 120 - 60,
       size: 8 + Math.random() * 10,
@@ -116,28 +154,36 @@ export default function App() {
   };
 
   return (
-    <div className="page-shell">
+    <div className="birthday-page">
       <div className="grain-overlay" aria-hidden="true" />
 
-      <header className="topbar" aria-label="Birthday site header">
+      <header className="topbar">
         <div className="brand-lockup">
-          <div className="brand-seal" aria-hidden="true">R</div>
+          <div className="brand-seal" aria-hidden="true">
+            R
+          </div>
           <span>THE RABIA EDITION — MADE WITH SISTERLY LOVE</span>
         </div>
+
         <div className="topbar-note">AN OFFICIAL DAY OFF FROM BEING NORMAL</div>
       </header>
 
-      <main className="hero-layout">
+      <main className="hero-shell">
         <section className="hero-copy">
           <p className="eyebrow">TODAY'S FORECAST: ALL ABOUT YOU</p>
+
           <h1>
             Happy birthday, <span className="name-highlight">Rabia Ahsan.</span>
           </h1>
+
           <p className="love-note">
             Tum meri behen hi nahi, meri favourite partner-in-crime ho. May your year be full of belly laughs,
             lovely surprises, and cake you absolutely do not have to share.
           </p>
-          <p className="signature">Love you loads, <span>Your (obviously) favourite sibling</span></p>
+
+          <p className="signature">
+            Love you loads, <span>Your (obviously) favourite sibling</span>
+          </p>
 
           <button
             type="button"
@@ -154,21 +200,7 @@ export default function App() {
           {isOpen ? (
             <div className="photo-frame">
               {imageError ? (
-                <div className="fallback-portrait" role="img" aria-label="Goofy cat in a party hat" aria-live="polite">
-                  <div className="cat-shape">
-                    <div className="cat-ear left" />
-                    <div className="cat-ear right" />
-                    <div className="party-hat">
-                      <div className="hat-band" />
-                    </div>
-                    <div className="cat-face">
-                      <span className="eye left" />
-                      <span className="eye right" />
-                      <span className="nose" />
-                      <span className="smile" />
-                    </div>
-                  </div>
-                </div>
+                <CatFallback />
               ) : (
                 <img
                   src="/rabia-funny.jpg"
@@ -176,27 +208,47 @@ export default function App() {
                   onError={() => setImageError(true)}
                 />
               )}
+
               <div className="polaroid-caption">
                 {imageError ? "A VERY SERIOUS PORTRAIT" : "EXHIBIT A — Birthday girl. Caught being iconic."}
               </div>
+
               {imageError ? <p className="photo-hint">The funniest photo is still under investigation.</p> : null}
             </div>
           ) : (
-            <CakeIllustration />
+            <>
+              <CakeIllustration />
+              <div className="save-note">Save me a slice.</div>
+            </>
           )}
+        </section>
 
-          {confetti.length > 0 ? (
-            <div className="confetti-layer" aria-hidden="true">
-              {confetti.map((piece) => (
-                <span
-                  key={piece.id}
-                  className="confetti-piece"
-                  style={{
-                    left: `${piece.left}%`,
-                    width: `${piece.size}px`,
-                    height: `${piece.size * 1.5}px`,
-                    background: piece.color,
-                    animationDelay: `${piece.delay}s`,
-                    animationDuration: `${piece.duration}s`,
-                    transform: `rotate(${piece.rotation}deg)`,
-                    [
+        {confetti.length > 0 ? (
+          <div className="confetti-layer" aria-hidden="true">
+            {confetti.map((piece) => (
+              <span
+                key={piece.id}
+                className="confetti-piece"
+                style={{
+                  left: `${piece.left}%`,
+                  width: `${piece.size}px`,
+                  height: `${piece.size * 1.5}px`,
+                  background: piece.color,
+                  animationDelay: `${piece.delay}s`,
+                  animationDuration: `${piece.duration}s`,
+                  transform: `translate(0, -20px) rotate(${piece.rotation}deg)`,
+                  // use CSS variables so the fall animation can transform again cleanly,
+                  // while this inline transform acts as a starting point.
+                }}
+              />
+            ))}
+          </div>
+        ) : null}
+      </main>
+
+      <footer className="site-footer">
+        HAPPY BIRTHDAY, RABIA AHSAN · CAKE CALORIES DO NOT COUNT TODAY
+      </footer>
+    </div>
+  );
+}
