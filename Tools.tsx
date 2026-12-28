@@ -5,14 +5,6 @@ import {
   FileText, ScanLine, Languages
 } from 'lucide-react';
 
-const GROQ_API_KEY = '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';
-
-const modePrompts: Record<string, string> = {
-  Standard: "You are an expert text humanizer. Rewrite the following AI-generated text to sound completely natural and human-written. Keep meaning, use varied sentence lengths, use contractions, replace formal words with casual ones. NEVER use 'moreover, furthermore, consequently'. Return ONLY rewritten text.",
-  Aggressive: "You are an expert text humanizer. Aggressively rewrite the following AI-generated text to sound like a real person wrote it. Use very short punchy sentences, casual language, heavy contractions, and natural imperfections. Return ONLY rewritten text.",
-  Academic: "You are an academic writing specialist. Rewrite the following AI-generated academic text to sound like a knowledgeable human scholar wrote it. Keep academic tone but make it feel authored, use natural transitions, preserve all technical terms. Return ONLY rewritten text.",
-};
-
 const modes = [
   { name: 'Standard', desc: 'Balanced humanization', color: '#a855f7' },
   { name: 'Aggressive', desc: 'Maximum naturalness', color: '#ef4444' },
@@ -56,14 +48,14 @@ function HumanizerTool() {
     if (!text || text.length < 10) { setError('Please enter at least 10 characters.'); setTimeout(() => setError(''), 3000); return; }
     setLoading(true); setError(''); setOutput(''); setShowMeter(false);
     try {
-      const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+      const res = await fetch('/api/humanize', {
         method: 'POST',
-        headers: { Authorization: `Bearer ${GROQ_API_KEY}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ model: 'llama-3.3-70b-versatile', messages: [{ role: 'system', content: modePrompts[mode] }, { role: 'user', content: text }], temperature: 0.75, max_tokens: 1500 }),
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text, mode }),
       });
-      if (!res.ok) { const err = await res.json(); throw new Error(err.error?.message || 'API error'); }
+      if (!res.ok) { const err = await res.json(); throw new Error(err.error || 'API error'); }
       const data = await res.json();
-      const result = data.choices[0]?.message?.content;
+      const result = data.result;
       if (result) { setOutput(result); setAiScore(calculateAIScore(result)); setShowMeter(true); }
       else throw new Error('Empty response');
     } catch (err: any) { setError(err.message || 'Something went wrong.'); }
