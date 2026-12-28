@@ -1,62 +1,7 @@
 import { motion } from 'framer-motion';
 import { Clock, ArrowRight } from 'lucide-react';
-
-const posts = [
-  {
-    slug: 'how-to-bypass-turnitin-ai-detection',
-    title: 'How to Bypass Turnitin AI Detection in 2026',
-    excerpt: 'Turnitin\'s AI detector is getting smarter. Here are proven strategies to make your AI-generated essays pass undetected while maintaining academic integrity.',
-    date: 'Jan 15, 2026',
-    readTime: '6 min read',
-    tags: ['Turnitin', 'Academic', 'Tips'],
-    color: '#a855f7',
-  },
-  {
-    slug: 'gptzero-vs-originality-ai',
-    title: 'GPTZero vs Originality.ai: Which Detector is Harder to Beat?',
-    excerpt: 'We tested the same humanized text against GPTZero and Originality.ai. The results reveal which detector is truly the toughest to bypass.',
-    date: 'Jan 10, 2026',
-    readTime: '8 min read',
-    tags: ['Detection', 'Comparison', 'Research'],
-    color: '#06b6d4',
-  },
-  {
-    slug: 'best-ai-humanizer-tools-compared',
-    title: 'The 10 Best AI Humanizer Tools Compared (Free & Paid)',
-    excerpt: 'We tested every major AI humanizer on the market. From bypass rates to pricing to output quality, here is the definitive comparison guide.',
-    date: 'Jan 5, 2026',
-    readTime: '12 min read',
-    tags: ['Tools', 'Comparison', 'Guide'],
-    color: '#22c55e',
-  },
-  {
-    slug: 'why-ai-text-sounds-robotic',
-    title: 'Why AI Text Sounds Robotic (And How to Fix It)',
-    excerpt: 'ChatGPT and Claude produce predictable patterns. Understanding these patterns is the first step to making AI text sound authentically human.',
-    date: 'Dec 28, 2025',
-    readTime: '5 min read',
-    tags: ['Writing', 'AI', 'Education'],
-    color: '#f59e0b',
-  },
-  {
-    slug: 'academic-writing-with-ai',
-    title: 'Using AI for Academic Writing: A Complete Guide',
-    excerpt: 'How to ethically use AI tools for research, outlining, and drafting while ensuring your final submission passes all plagiarism and AI detectors.',
-    date: 'Dec 20, 2025',
-    readTime: '10 min read',
-    tags: ['Academic', 'Guide', 'Ethics'],
-    color: '#ef4444',
-  },
-  {
-    slug: 'free-vs-paid-ai-humanizers',
-    title: 'Free vs Paid AI Humanizers: Is It Worth Upgrading?',
-    excerpt: 'We compare free AI humanizers against premium options across speed, quality, bypass rate, and features to help you decide.',
-    date: 'Dec 15, 2025',
-    readTime: '7 min read',
-    tags: ['Pricing', 'Comparison', 'Tips'],
-    color: '#c084fc',
-  },
-];
+import { Link } from 'react-router-dom';
+import { posts } from '../data/posts';
 
 export default function Blog() {
   return (
@@ -74,6 +19,7 @@ export default function Blog() {
               className="spotlight card overflow-hidden group"
               onMouseMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty('--sx', `${e.clientX - r.left}px`); e.currentTarget.style.setProperty('--sy', `${e.clientY - r.top}px`); }}
             >
+              <Link to={`/blog/${post.slug}`} className="block">
               <div className="h-1.5 w-full" style={{ background: `linear-gradient(90deg, ${post.color}, transparent)` }} />
               <div className="p-6">
                 <div className="flex items-center gap-3 mb-4">
@@ -95,6 +41,7 @@ export default function Blog() {
                   </span>
                 </div>
               </div>
+              </Link>
             </motion.article>
           ))}
         </div>
