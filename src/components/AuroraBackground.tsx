@@ -9,8 +9,8 @@ export default function AuroraBackground() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    let animationId: number;
-    let time = 0;
+    let animId: number;
+    let t = 0;
 
     const resize = () => {
       canvas.width = window.innerWidth;
@@ -20,49 +20,45 @@ export default function AuroraBackground() {
     window.addEventListener('resize', resize);
 
     const draw = () => {
-      time += 0.003;
+      t += 0.002;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
       const orbs = [
-        { x: canvas.width * 0.3, y: canvas.height * 0.2, r: 400, color: 'rgba(124,92,252,', speed: 0.5 },
-        { x: canvas.width * 0.7, y: canvas.height * 0.5, r: 350, color: 'rgba(167,139,250,', speed: 0.7 },
-        { x: canvas.width * 0.5, y: canvas.height * 0.8, r: 300, color: 'rgba(96,165,250,', speed: 0.4 },
+        { x: canvas.width * 0.25, y: canvas.height * 0.15, r: 450, c: 'rgba(168,85,247,', s: 0.6 },
+        { x: canvas.width * 0.75, y: canvas.height * 0.45, r: 400, c: 'rgba(6,182,212,', s: 0.8 },
+        { x: canvas.width * 0.5, y: canvas.height * 0.75, r: 350, c: 'rgba(244,114,182,', s: 0.5 },
+        { x: canvas.width * 0.15, y: canvas.height * 0.6, r: 300, c: 'rgba(124,58,237,', s: 0.4 },
       ];
 
       orbs.forEach((orb) => {
-        const offsetX = Math.sin(time * orb.speed) * 60;
-        const offsetY = Math.cos(time * orb.speed * 0.8) * 40;
-        const gradient = ctx.createRadialGradient(
-          orb.x + offsetX, orb.y + offsetY, 0,
-          orb.x + offsetX, orb.y + offsetY, orb.r
+        const ox = Math.sin(t * orb.s) * 50;
+        const oy = Math.cos(t * orb.s * 0.7) * 35;
+        const grad = ctx.createRadialGradient(
+          orb.x + ox, orb.y + oy, 0,
+          orb.x + ox, orb.y + oy, orb.r
         );
-        gradient.addColorStop(0, orb.color + '0.12)');
-        gradient.addColorStop(0.5, orb.color + '0.04)');
-        gradient.addColorStop(1, 'transparent');
-        ctx.fillStyle = gradient;
+        grad.addColorStop(0, orb.c + '0.10)');
+        grad.addColorStop(0.4, orb.c + '0.04)');
+        grad.addColorStop(1, 'transparent');
+        ctx.fillStyle = grad;
         ctx.fillRect(0, 0, canvas.width, canvas.height);
       });
 
-      animationId = requestAnimationFrame(draw);
+      animId = requestAnimationFrame(draw);
     };
-
     draw();
 
     return () => {
-      cancelAnimationFrame(animationId);
+      cancelAnimationFrame(animId);
       window.removeEventListener('resize', resize);
     };
   }, []);
 
   return (
     <>
-      <canvas
-        ref={canvasRef}
-        className="fixed inset-0 z-0 pointer-events-none"
-        style={{ opacity: 1 }}
-      />
-      <div className="grid-pattern" />
-      <div className="noise-overlay" />
+      <canvas ref={canvasRef} className="aurora-canvas" />
+      <div className="grid-dots" />
+      <div className="noise" />
     </>
   );
 }
