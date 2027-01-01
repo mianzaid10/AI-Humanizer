@@ -89,7 +89,7 @@ function Hero() {
           transition={{ duration: 0.6, delay: 0.5 }}
           className="text-base sm:text-lg text-[#94a3b8] max-w-xl mx-auto mb-10 leading-relaxed"
         >
-          Paste any ChatGPT, Gemini, Claude, or DeepSeek output — get back fluid, natural prose that passes every AI detector including Turnitin, GPTZero, and Originality.ai.
+          Revise drafts from ChatGPT, Gemini, Claude or DeepSeek for clarity, readability and natural flow. Always review the result.
         </motion.p>
 
         <motion.div
@@ -147,34 +147,15 @@ function Hero() {
   );
 }
 
-/* ─── Trusted By ─── */
-function TrustedBy() {
-  const logos = ['Turnitin', 'GPTZero', 'Originality.ai', 'Copyleaks', 'Winston AI', 'Scribbr'];
-  return (
-    <section className="relative z-10 py-10 border-y border-white/[0.04] bg-white/[0.01]">
-      <div className="max-w-6xl mx-auto px-4">
-        <p className="text-center text-xs text-[#64748b] uppercase tracking-wider mb-6">Bypasses these detectors</p>
-        <div className="flex flex-wrap items-center justify-center gap-8 md:gap-14">
-          {logos.map((logo) => (
-            <span key={logo} className="text-sm font-semibold text-[#64748b]/60 hover:text-[#94a3b8] transition-colors cursor-default">
-              {logo}
-            </span>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
 /* ─── Features ─── */
 function Features() {
   const features = [
-    { icon: Shield, title: 'Bypass All Detectors', desc: 'Tested against GPTZero, Turnitin, Originality.ai, Copyleaks, and Winston AI — 99%+ bypass rate.', badge: 'Core', color: '#a855f7' },
+    { icon: Shield, title: 'Improve Readability', desc: 'Revise awkward sentences and improve natural flow.', badge: 'Core', color: '#a855f7' },
     { icon: Brain, title: 'Preserves Meaning', desc: 'Your original ideas, facts, and arguments stay intact. Only expression changes.', color: '#c084fc' },
     { icon: Globe, title: '50+ Languages', desc: 'Humanize text in English, Spanish, French, German, Arabic, Hindi, Chinese, and more.', badge: 'Global', color: '#06b6d4' },
     { icon: Target, title: 'Three Tone Modes', desc: 'Standard, Aggressive, and Academic modes for every writing need.', color: '#22c55e' },
-    { icon: Zap, title: 'Under 3 Seconds', desc: 'Even long documents convert instantly. Powered by Groq for lightning-fast inference.', color: '#f59e0b' },
-    { icon: Lock, title: 'Private & Secure', desc: 'Your text is never stored, logged, or shared. Zero data retention policy.', badge: 'Privacy', color: '#ef4444' },
+    { icon: Zap, title: 'AI-assisted Editing', desc: 'Powered by Groq. Processing time may vary.', color: '#f59e0b' },
+    { icon: Lock, title: 'Data Transparency', desc: 'Text is sent to an AI provider for processing. Avoid sensitive information.', badge: 'Privacy', color: '#ef4444' },
   ];
   return (
     <section className="relative z-10 px-4 py-24">
@@ -209,7 +190,7 @@ function HowItWorks() {
   const steps = [
     { num: '01', icon: FileText, title: 'Paste your AI text', desc: 'Copy any text from ChatGPT, Gemini, Claude, DeepSeek, or any AI tool into the editor.', color: '#a855f7' },
     { num: '02', icon: Flame, title: 'Choose your mode', desc: 'Select Standard, Aggressive, or Academic depending on your writing needs.', color: '#06b6d4' },
-    { num: '03', icon: Sparkles, title: 'Copy & use instantly', desc: 'Get humanized text in under 3 seconds. Copy and use anywhere you need.', color: '#f472b6' },
+    { num: '03', icon: Sparkles, title: 'Review & copy', desc: 'Review the revised text for accuracy before copying.', color: '#f472b6' },
   ];
   return (
     <section className="relative z-10 px-4 py-24">
@@ -288,43 +269,6 @@ function XIcon({ className }: { className?: string }) {
   return <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>;
 }
 
-/* ─── Testimonials ─── */
-function Testimonials() {
-  const items = [
-    { text: "My professor couldn't detect anything through Turnitin. The text actually read better than what I originally had from ChatGPT.", name: 'Sarah A.', role: 'Graduate student', initials: 'SA', color: '#a855f7' },
-    { text: "Saves us hours of manual editing every week. The meaning always stays intact — it just sounds more human and engaging.", name: 'Marcus K.', role: 'Content agency owner', initials: 'MK', color: '#22c55e' },
-    { text: "The Academic mode is exactly what I needed for my research papers. My workflow is literally 3x faster now.", name: 'Priya R.', role: 'Freelance writer', initials: 'PR', color: '#f59e0b' },
-    { text: "I was skeptical at first, but GPTZero went from 87% AI to 3% after humanizing. Absolutely incredible tool.", name: 'James T.', role: 'Undergraduate student', initials: 'JT', color: '#06b6d4' },
-    { text: "We use this for all our client blog posts. The Aggressive mode produces the most natural-sounding content we've seen.", name: 'Elena M.', role: 'SEO specialist', initials: 'EM', color: '#ef4444' },
-    { text: "Free, no signup, and actually works. I've tried 10+ humanizers and this is the only one that consistently bypasses detectors.", name: 'David L.', role: 'Marketing manager', initials: 'DL', color: '#c084fc' },
-  ];
-  return (
-    <section className="relative z-10 px-4 py-24">
-      <div className="max-w-6xl mx-auto">
-        <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-100px' }} transition={{ duration: 0.6 }} className="text-center mb-16">
-          <span className="text-xs font-semibold text-[#c084fc] uppercase tracking-[0.15em] mb-3 block">Reviews</span>
-          <h2 className="font-[Space_Grotesk] text-3xl sm:text-4xl md:text-5xl font-bold mb-4">What people <span className="gradient-text">say</span></h2>
-        </motion.div>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {items.map((t, i) => (
-            <motion.div key={t.name} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-50px' }} transition={{ duration: 0.5, delay: i * 0.08 }}
-              className="spotlight card p-7"
-              onMouseMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty('--sx', `${e.clientX - r.left}px`); e.currentTarget.style.setProperty('--sy', `${e.clientY - r.top}px`); }}
-            >
-              <div className="flex gap-0.5 mb-4">{[...Array(5)].map((_, j) => <Star key={j} className="w-4 h-4 fill-[#f59e0b] text-[#f59e0b]" />)}</div>
-              <p className="text-sm text-[#94a3b8] leading-relaxed mb-6">"{t.text}"</p>
-              <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold" style={{ background: `${t.color}15`, color: t.color }}>{t.initials}</div>
-                <div><div className="text-sm font-semibold text-[#f1f5f9]">{t.name}</div><div className="text-xs text-[#64748b]">{t.role}</div></div>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
 /* ─── CTA ─── */
 function CTA() {
   return (
@@ -389,7 +333,7 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <TrustedBy />
+
       <Features />
       <HowItWorks />
       <Compare />
