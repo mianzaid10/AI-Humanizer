@@ -1,4 +1,4 @@
-const meta = { date: 'Dec 28, 2026', readTime: '3 min read' };
+const meta = { date: 'Dec 28, 2026', readTime: '4 min read' };
 
 export const posts = [
   {
@@ -17,6 +17,14 @@ export const posts = [
       'Delete the first sentence of each paragraph and see if anything is lost. Often nothing is. Then remove closing lines that only restate the point.',
       '## Check the facts',
       'AI can state wrong things with confidence, including references that do not exist. Verify every name, date and quote before you publish.',
+      "## Worked example: a customer update",
+      "Original: \"We would like to inform you that the implementation of our updated delivery process will facilitate enhanced communication regarding the status of your order.\" Revised: \"We have changed how we send delivery updates. You will receive a message when your order ships.\" The revision makes the action and timing clear. Only use the second sentence if that is actually how the delivery process works.",
+      "## Preserve the right level of formality",
+      "Natural writing does not always mean casual writing. A medical instruction, legal notice or technical specification may need precise terminology. Keep terms that carry a specific meaning, and simplify the surrounding sentences instead. Do not replace a defined term with a synonym just for variety.",
+      "## Try a paragraph audit",
+      "Underline the main claim in each paragraph. Circle words that do not add information. Mark any factual statement that needs verification. Rewrite one paragraph at a time, then compare it with the original. If the new version changes a condition, number or promise, restore the original meaning.",
+      "## Practice exercise",
+      "Rewrite this illustrative sentence: \"The utilization of a shared calendar facilitates improved coordination among team members.\" One possible revision is \"A shared calendar helps the team coordinate its work.\" If you know the actual benefit, add it: for example, fewer overlapping appointments. Do not invent a measured improvement.",
     ],
   },
   {
@@ -34,6 +42,14 @@ export const posts = [
       'Include a mistake you made, a result you saw, or a question a friend asked you. This is where the value of an article comes from.',
       '## 5. Proofread slowly',
       'Leave the draft for a few hours, then read it again from the beginning. If a rewriting tool was involved, compare its output with your original to make sure the meaning did not change.',
+      "## Worked example: editing a project email",
+      "Draft: \"We are pleased to announce that significant progress has been made and that the project is anticipated to reach completion in the near future.\" This sounds positive but tells the recipient very little. Suppose your actual project notes say the design is approved and testing starts Monday. A useful revision is: \"The design is approved. Testing starts Monday. We will confirm the delivery date after testing.\" The details come from the notes, not the rewriting tool.",
+      "## Choose the editing mode deliberately",
+      "On our Tools page, Standard is a reasonable starting point for everyday drafts. Academic is intended for a more formal tone. Aggressive requests a stronger rewrite, so compare it particularly carefully against the original. None of these modes verifies facts or establishes who wrote the text.",
+      "## A final accuracy pass",
+      "Compare names, quantities, dates, units, negations and conditions. A change from \"may\" to \"will\" can turn a possibility into a promise. A change from \"before Friday\" to \"on Friday\" can create a missed deadline. Keep the source draft open while reviewing.",
+      "## When not to use an online editor",
+      "Do not paste passwords, private customer records, confidential contracts or unpublished research unless you have permission and have checked the service's data handling. Replace identifying details with placeholders or edit locally instead.",
     ],
   },
   {
@@ -49,6 +65,14 @@ export const posts = [
       'Edited or mixed text can pass even when AI wrote parts of it. No tool can promise a result on every detector, because detectors change over time and disagree with each other.',
       '## If your own work is flagged',
       'Keep drafts, notes and version history. Show how your ideas developed and offer to explain your work. That evidence is far stronger than any score.',
+      "## A score is not a verdict",
+      "Imagine a detector flags a short paragraph of technical instructions. Its repeated structure may simply reflect the need for consistency. A detector score is not direct evidence that an author used a particular AI service. Different products can define their scores differently, so do not interpret a percentage without reading the product's documentation.",
+      "## A practical evaluation example",
+      "Suppose an instructor wants to evaluate a suspicious essay. Compare it with the assignment requirements, check whether cited sources exist, and invite the student to explain the argument. Review drafts or version history when available. This approach investigates the work itself rather than treating a statistical signal as proof.",
+      "## What rewriting tools can and cannot do",
+      "An editor can suggest clearer wording or a different sentence structure. It cannot certify human authorship. The Free AI Humanizer editor does not provide an AI detection probability. Judge the revision by accuracy, readability and whether it meets your writing requirements.",
+      "## Questions to ask before relying on a detector",
+      "Does the provider explain how its score is defined? Has it evaluated writing similar to yours, including its language and length? What happens when a result is wrong? For decisions with serious consequences, use independent evidence and a fair opportunity to respond.",
     ],
   },
   {
@@ -64,6 +88,14 @@ export const posts = [
       'Submitting generated answers as your own, inventing sources, or copying code you cannot explain will hurt you, both in marks and in learning.',
       '## A simple test',
       'Could you explain every paragraph to your teacher without notes? If not, keep studying before you submit. When in doubt, ask your teacher and say how you used the tool.',
+      "## A worked example of permitted editing",
+      "Suppose you wrote: \"The survey results shows a difference between the groups, but the sample was small.\" A grammar revision might be: \"The survey results show a difference between the groups, but the sample was small.\" Notice that the limitation remains. Do not let a tool turn this into a claim that the difference was statistically significant unless your analysis supports it.",
+      "## Keep an editing record",
+      "Save your original draft, the instructions you gave the tool and the changes you accepted. Record which sources you consulted and where you verified quotations. This makes it easier to explain your process and correct mistakes.",
+      "## Example disclosure",
+      "If your institution permits editing assistance and asks for disclosure, a possible statement is: \"I used an AI writing tool to suggest grammar and readability edits. I reviewed the revisions and verified the claims and citations myself.\" Adapt this statement to your actual use and the required disclosure format.",
+      "## Protect research participants",
+      "Never paste identifiable interview transcripts, participant records or confidential research data into an external editor without the necessary approvals. Use anonymized examples or an approved local workflow. When in doubt, ask your supervisor or data protection contact.",
     ],
   },
 ];
