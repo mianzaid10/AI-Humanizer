@@ -36,7 +36,7 @@ export default function Footer() {
               </span>
             </Link>
             <p className="text-sm text-[#64748b] leading-relaxed max-w-xs mb-6">
-              Make AI text sound human — free, instant, no login. Trusted by 500,000+ writers worldwide.
+              Make AI text sound human — free, instant, no login.
             </p>
             <div className="flex items-center gap-3">
               <a href="#" className="w-9 h-9 rounded-lg bg-white/[0.04] border border-white/[0.06] flex items-center justify-center text-[#64748b] hover:text-[#f1f5f9] hover:border-white/[0.12] transition-all">
