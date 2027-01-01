@@ -2,10 +2,10 @@ import { motion } from 'framer-motion';
 import { Target, Eye, Heart } from 'lucide-react';
 
 const stats = [
-  { value: '500K+', label: 'Active users' },
-  { value: '10M+', label: 'Texts humanized' },
-  { value: '99.2%', label: 'Bypass rate' },
-  { value: '50+', label: 'Languages' },
+  { value: 'Free', label: 'To use' },
+  { value: '0', label: 'Signups needed' },
+  { value: '3', label: 'Writing modes' },
+  { value: '5000', label: 'Characters per run' },
 ];
 
 const values = [
@@ -74,7 +74,7 @@ export default function About() {
           <h2 className="font-[Space_Grotesk] text-2xl sm:text-3xl font-bold mb-4">Our <span className="gradient-text">Story</span></h2>
           <div className="max-w-2xl mx-auto space-y-4 text-sm text-[#94a3b8] leading-relaxed">
             <p>Free AI Humanizer started in 2024 when our founder, Mian Zaid, faced a common problem: AI-generated content was getting flagged by detectors, but existing humanizers were either too expensive or didn't work well enough.</p>
-            <p>What began as a personal tool quickly grew into something much bigger. Today, over 500,000 writers, students, and content creators trust Free AI Humanizer to make their work sound authentically human.</p>
+            <p>What began as a personal tool is now open to anyone who wants to make a stiff draft read more naturally.</p>
             <p>We are committed to keeping our core humanizer free forever. No signup, no credit card, no data retention. Just paste your text and get human-sounding results in seconds.</p>
           </div>
         </motion.div>
