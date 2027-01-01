@@ -11,7 +11,7 @@ const stats = [
 const values = [
   { icon: Target, title: 'Mission', desc: 'To democratize access to AI humanization tools, making them free, fast, and accessible to everyone who needs them.', color: '#a855f7' },
   { icon: Eye, title: 'Vision', desc: 'A world where AI-assisted writing is indistinguishable from human writing, empowering creators without fear of detection.', color: '#06b6d4' },
-  { icon: Heart, title: 'Values', desc: 'Privacy first, zero data retention, transparent pricing, and a commitment to keeping our core tool free forever.', color: '#f472b6' },
+  { icon: Heart, title: 'Values', desc: 'Clear writing, responsible editing and transparency about how the tool works.', color: '#f472b6' },
 ];
 
 const team = [
@@ -28,7 +28,7 @@ export default function About() {
         <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="text-center mb-16">
           <span className="text-xs font-semibold text-[#c084fc] uppercase tracking-[0.15em] mb-3 block">About Us</span>
           <h1 className="font-[Space_Grotesk] text-3xl sm:text-4xl md:text-5xl font-bold mb-4">Making AI text <span className="gradient-text">authentically human</span></h1>
-          <p className="text-[#94a3b8] max-w-2xl mx-auto">Free AI Humanizer was built by writers, for writers. We believe everyone deserves access to tools that make their work sound natural and pass every detector.</p>
+          <p className="text-[#94a3b8] max-w-2xl mx-auto">Free AI Humanizer was built by writers, for writers. We believe everyone deserves access to tools that make their work sound natural and communicate clearly.</p>
         </motion.div>
 
         <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }} className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-20">
@@ -73,9 +73,9 @@ export default function About() {
         <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }} className="mt-20 card p-8 md:p-12 text-center">
           <h2 className="font-[Space_Grotesk] text-2xl sm:text-3xl font-bold mb-4">Our <span className="gradient-text">Story</span></h2>
           <div className="max-w-2xl mx-auto space-y-4 text-sm text-[#94a3b8] leading-relaxed">
-            <p>Free AI Humanizer started in 2024 when our founder, Mian Zaid, faced a common problem: AI-generated content was getting flagged by detectors, but existing humanizers were either too expensive or didn't work well enough.</p>
+            <p>Free AI Humanizer is designed to help people revise stiff or repetitive drafts into clearer writing.</p>
             <p>What began as a personal tool is now open to anyone who wants to make a stiff draft read more naturally.</p>
-            <p>We are committed to keeping our core humanizer free forever. No signup, no credit card, no data retention. Just paste your text and get human-sounding results in seconds.</p>
+            <p>Paste a draft, review the suggested revisions and check the final text for accuracy.</p>
           </div>
         </motion.div>
       </div>
