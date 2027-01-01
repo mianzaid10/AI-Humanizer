@@ -60,7 +60,7 @@ function Hero() {
             <span className="relative inline-flex rounded-full h-2 w-2 bg-[#22c55e]" />
           </span>
           <span className="text-xs font-semibold text-[#c084fc] uppercase tracking-wider">
-            Trusted by 500,000+ writers worldwide
+            Free to use, no signup
           </span>
         </motion.div>
 
@@ -122,15 +122,15 @@ function Hero() {
           className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-10"
         >
           {[
-            { icon: Zap, val: '99.2%', label: 'Bypass rate' },
-            { icon: Globe, val: '50+', label: 'Languages' },
-            { icon: Clock, val: '<3s', label: 'Per conversion' },
-            { icon: Users, val: '500K+', label: 'Users' },
+            { icon: Zap, val: 'Free', label: 'No payment needed' },
+            { icon: Users, val: 'No signup', label: 'Just paste your text' },
+            { icon: Globe, val: '3', label: 'Writing modes' },
+            { icon: Clock, val: '5000', label: 'Characters per run' },
           ].map((s, i) => (
             <motion.div key={s.label} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1 + i * 0.1 }} className="flex flex-col items-center">
               <div className="flex items-center gap-2 mb-1">
                 <s.icon className="w-4 h-4 text-[#a855f7]" />
-                <span className="font-[Space_Grotesk] text-2xl sm:text-3xl font-bold text-[#f1f5f9]"><Counter target={s.val} /></span>
+                <span className="font-[Space_Grotesk] text-2xl sm:text-3xl font-bold text-[#f1f5f9]">{s.val}</span>
               </div>
               <span className="text-xs text-[#64748b] font-medium">{s.label}</span>
             </motion.div>
@@ -340,7 +340,7 @@ function CTA() {
               <span className="text-xs font-semibold text-[#c084fc] uppercase tracking-wider">Start for free today</span>
             </motion.div>
             <h2 className="font-[Space_Grotesk] text-3xl sm:text-4xl md:text-5xl font-bold mb-5">Start writing like a <span className="gradient-text">human</span> again</h2>
-            <p className="text-[#94a3b8] max-w-lg mx-auto mb-10">Join 500,000+ students, writers, and content creators who use Free AI Humanizer to make their work undetectable and natural.</p>
+            <p className="text-[#94a3b8] max-w-lg mx-auto mb-10">Paste a draft and get a more natural version to review and edit.</p>
             <Link to="/tools" className="group inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-gradient-to-r from-[#a855f7] to-[#7c3aed] text-white font-semibold text-sm hover:shadow-2xl hover:shadow-[#a855f7]/25 transition-all duration-300 hover:-translate-y-0.5">
               <Wand2 className="w-4 h-4" />
               Try it free — no signup
@@ -393,7 +393,6 @@ export default function Home() {
       <Features />
       <HowItWorks />
       <Compare />
-      <Testimonials />
       <CTA />
       <MarqueeBadges />
     </>
