@@ -4,16 +4,16 @@ import { Plus } from 'lucide-react';
 
 const faqs = [
   {
-    q: 'Does it really bypass Turnitin and GPTZero?',
-    a: 'Yes — we test against all major detectors weekly including Turnitin, GPTZero, Originality.ai, Copyleaks, and Winston AI. 99%+ pass undetected in Standard mode, and Aggressive mode pushes that even higher.',
+    q: 'Can the tool guarantee an AI detector result?',
+    a: 'No. AI detector scores vary and no particular result is guaranteed.',
   },
   {
     q: 'Will the meaning of my text change?',
-    a: 'No. All facts, arguments, citations, and key points are preserved exactly. We only change the expression, vocabulary, and sentence structure to sound more natural and human.',
+    a: 'The tool aims to preserve meaning, but revisions can introduce errors. Check facts and citations yourself.',
   },
   {
     q: 'Is my text stored or shared?',
-    a: 'Never. Your input is processed entirely in memory and deleted immediately after conversion. We do not log, store, or train on any user data. Your privacy is our top priority.',
+    a: 'Your text is sent to Groq for AI processing. Avoid submitting sensitive information and see our Privacy Policy.',
   },
   {
     q: 'Which AI tools does it work with?',
@@ -21,15 +21,15 @@ const faqs = [
   },
   {
     q: 'Is there a word limit on the Free plan?',
-    a: 'The free plan allows 500 words per day. Pro accounts get unlimited conversions with no restrictions. Team plans include up to 10 seats with shared usage.',
+    a: 'The editor displays its current input limit.',
   },
   {
     q: 'How is this different from a paraphrasing tool?',
-    a: 'Unlike basic paraphrasers that just swap synonyms, our AI humanizer restructures sentences, varies lengths, adds natural imperfections, and mimics authentic human writing patterns to bypass detection.',
+    a: 'Unlike basic paraphrasers that just swap synonyms, our AI humanizer restructures sentences, varies lengths, adds natural imperfections, and mimics authentic human writing patterns to improve readability.',
   },
   {
     q: 'Can I use this for academic papers?',
-    a: 'Yes — our Academic mode is specifically designed for scholarly writing. It maintains formal tone while removing AI fingerprints that detectors flag.',
+    a: 'Use editing assistance only where permitted by your institution and disclose AI use when required.',
   },
 ];
 
