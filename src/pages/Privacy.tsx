@@ -7,7 +7,7 @@ export default function Privacy() {
         <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="mb-12">
           <span className="text-xs font-semibold text-[#c084fc] uppercase tracking-[0.15em] mb-3 block">Legal</span>
           <h1 className="font-[Space_Grotesk] text-3xl sm:text-4xl font-bold mb-4">Privacy <span className="gradient-text">Policy</span></h1>
-          <p className="text-sm text-[#64748b]">Last updated: January 1, 2026</p>
+          <p className="text-sm text-[#64748b]">Last updated: January 1, 2027</p>
         </motion.div>
 
         <div className="space-y-8 text-sm text-[#94a3b8] leading-relaxed">
@@ -17,34 +17,26 @@ export default function Privacy() {
           </section>
 
           <section>
-            <h2 className="text-lg font-semibold text-[#f1f5f9] mb-3">2. Information We Do NOT Collect</h2>
-            <p>We do not collect, store, or retain the text you input into our humanizer tool. All text processing happens in volatile memory and is permanently deleted immediately after conversion. We do not:</p>
-            <ul className="list-disc list-inside mt-2 space-y-1 ml-2">
-              <li>Store your input or output text</li>
-              <li>Log your writing content</li>
-              <li>Train AI models on your data</li>
-              <li>Sell or share your data with third parties</li>
-            </ul>
-          </section>
+            <h2 className="text-lg font-semibold text-[#f1f5f9] mb-3">2. Text Processing</h2><p>Text submitted to the editor is sent through our backend to Groq for AI processing. Provider retention and processing are subject to its applicable policies. Avoid submitting confidential or personal information. See <a href="https://groq.com/privacy-policy/" className="underline">Groq's privacy policy</a>.</p></section>
 
           <section>
             <h2 className="text-lg font-semibold text-[#f1f5f9] mb-3">3. Information We Collect</h2>
-            <p>We only collect minimal information necessary to operate our service:</p>
+            <p>Information may be processed to operate the service:</p>
             <ul className="list-disc list-inside mt-2 space-y-1 ml-2">
-              <li><strong>Usage analytics:</strong> Anonymous page views and feature usage (no personal data)</li>
+              <li><strong>Usage analytics:</strong> Hosting and service providers may process technical request information.</li>
               <li><strong>Contact information:</strong> Only when you voluntarily submit our contact form</li>
-              <li><strong>Payment information:</strong> Processed securely by our payment provider (Stripe). We never see your full card details.</li>
+              
             </ul>
           </section>
 
           <section>
             <h2 className="text-lg font-semibold text-[#f1f5f9] mb-3">4. Cookies</h2>
-            <p>We use essential cookies only to maintain your session and preferences. We do not use tracking cookies for advertising purposes. You can disable cookies in your browser, though some features may not work properly.</p>
+            <p>Cookies or similar technologies may be used for site functionality. If Google advertising is enabled, Google and its partners may use cookies for advertising. See Google’s advertising privacy information at policies.google.com/technologies/ads. You can manage cookies in your browser.</p>
           </section>
 
           <section>
             <h2 className="text-lg font-semibold text-[#f1f5f9] mb-3">5. Data Security</h2>
-            <p>All data transmission uses TLS 1.3 encryption. Our servers are hosted in secure facilities with 24/7 monitoring. Despite these measures, no internet transmission is 100% secure, and we cannot guarantee absolute security.</p>
+            <p>We aim to protect information in transit, but no internet transmission can be guaranteed completely secure.</p>
           </section>
 
           <section>
